@@ -250,12 +250,17 @@ a {
 /* ---------- Mobiel ---------- */
 @media (max-width: 640px) {
   .slide--fullbleed .slide__scrim {
-    padding: 90px 44px;
+    padding: 72px 32px;
   }
-  .slide__text--groot,
-  .slide__text--normaal {
-    font-size: 34px;
+  /* Korte gedichten (≤2 regels) blijven groot; langere kleiner zodat ze
+     op mobiel binnen het scherm passen. */
+  .slide__text--groot {
+    font-size: 32px;
     line-height: 1.35;
+  }
+  .slide__text--normaal {
+    font-size: 23px;
+    line-height: 1.4;
   }
 
   .slide--split.paneel-links,
