@@ -1,15 +1,11 @@
-# Nu (nog geen Tina Cloud): statische Astro-build vanuit de flat-file content.
+# Build met TinaCMS: bouwt de site + de /admin (visual editing).
+# Vereist TINA_PUBLIC_CLIENT_ID en TINA_TOKEN als Netlify environment variables.
 [build]
-  command = "npm run build"
+  command = "npm run tina:build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
 
-# Zodra Tina Cloud is ingesteld (Phase 4), zet je:
-#   - TINA_PUBLIC_CLIENT_ID en TINA_TOKEN als environment variables in Netlify
-#   - de build command hierboven op:  command = "npm run tina:build"
-# Dan bouwt Netlify ook de /admin en activeert het inline visual editing.
-#
-# SITE_URL en PUBLIC_PLAUSIBLE_DOMAIN kun je als env vars zetten
+# SITE_URL en PUBLIC_PLAUSIBLE_DOMAIN staan als env vars in Netlify
 # (SITE_URL valt automatisch terug op Netlify's eigen URL).
