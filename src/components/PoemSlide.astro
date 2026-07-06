@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import { resolveImage } from '../lib/images';
 
 type Layout = 'fullbleed-center' | 'split' | 'panorama';
@@ -27,9 +26,14 @@ interface Props {
 
 const { data, isHero = false, photoDim, scrimStrength, tinaFieldTekst } = Astro.props;
 
+// Statische, geoptimaliseerde asset uit de repo. Bewust een gewone <img> met
+// een vaste URL: werkt identiek in de prerender én in de on-demand island-render
+// (astro:assets <Image> valt daar terug op /_image, dat op de static-adapter faalt).
 const beeld = resolveImage(data.foto);
+const beeldSrc = beeld?.src ?? '';
+const beeldW = beeld?.width;
+const beeldH = beeld?.height;
 
-// Layout: expliciete keuze, anders afgeleid uit de beeldverhouding.
 function afgeleidLayout(): Layout {
   if (beeld?.width && beeld?.height) {
     const ratio = beeld.width / beeld.height;
@@ -60,13 +64,15 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 {
   layout === 'fullbleed-center' && (
     <section class="slide slide--fullbleed" aria-label="Gedicht">
-      {beeld && (
-        <Image
+      {beeldSrc && (
+        <img
           class="slide__img"
-          src={beeld}
+          src={beeldSrc}
+          width={beeldW}
+          height={beeldH}
           alt={alt}
           loading={loading}
-          sizes="100vw"
+          decoding="async"
           style={`object-position:${focus}`}
         />
       )}
@@ -90,8 +96,8 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 {
   layout === 'split' && (
     <section class:list={['slide', 'slide--split', `paneel-${paneelPositie}`]} aria-label="Gedicht">
-      {paneelPositie === 'rechts' && beeld && (
-        <Image class="slide__photo" src={beeld} alt={alt} loading={loading} style={`object-position:${focus}`} />
+      {paneelPositie === 'rechts' && beeldSrc && (
+        <img class="slide__photo" src={beeldSrc} width={beeldW} height={beeldH} alt={alt} loading={loading} decoding="async" style={`object-position:${focus}`} />
       )}
       <div class:list={['slide__panel', paneelKleur]}>
         <div class="mp-anim">
@@ -101,8 +107,8 @@ const paneelKleur = data.paneelKleur ?? 'licht';
           <div class="slide__rule" />
         </div>
       </div>
-      {paneelPositie === 'links' && beeld && (
-        <Image class="slide__photo" src={beeld} alt={alt} loading={loading} style={`object-position:${focus}`} />
+      {paneelPositie === 'links' && beeldSrc && (
+        <img class="slide__photo" src={beeldSrc} width={beeldW} height={beeldH} alt={alt} loading={loading} decoding="async" style={`object-position:${focus}`} />
       )}
     </section>
   )
@@ -111,8 +117,8 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 {
   layout === 'panorama' && (
     <section class="slide slide--panorama" aria-label="Gedicht">
-      {beeld && (
-        <Image class="slide__pano-img mp-anim" src={beeld} alt={alt} loading={loading} sizes="100vw" />
+      {beeldSrc && (
+        <img class="slide__pano-img mp-anim" src={beeldSrc} width={beeldW} height={beeldH} alt={alt} loading={loading} decoding="async" />
       )}
       <p class="slide__pano-text mp-anim" data-tina-field={tinaFieldTekst}>
         {data.tekst}
