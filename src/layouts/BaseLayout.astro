@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import CookieBanner from '../components/CookieBanner.tsx';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImageUrl?: string;
+  ogType?: string;
+  jsonLd?: Record<string, any>[];
+}
+
+const { title, description, ogImageUrl, ogType, jsonLd = [] } = Astro.props;
+
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const baseJsonLd: Record<string, any>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Monsieur Poesie',
+    url: site.href,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Monsieur Poesie',
+    url: site.href,
+    inLanguage: 'nl-NL',
+  },
+];
+const allJsonLd = [...baseJsonLd, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo title={title} description={description} ogImageUrl={ogImageUrl} ogType={ogType} />
+    {
+      allJsonLd.map((obj) => (
+        <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+      ))
+    }
+  </head>
+  <body>
+    <slot />
+    <CookieBanner client:load />
+
+    <script>
+      const els = document.querySelectorAll('.mp-anim');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.2 }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in-view'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { instellingen } from '../lib/site';
+import { resolveSrc } from '../lib/images';
+
+const entry = await getEntry('over', 'index');
+if (!entry) throw new Error('content/over/index.md ontbreekt');
+const { Content } = await render(entry);
+
+const title = entry.data.seo.metaTitle;
+const description = entry.data.seo.metaDescription;
+const ogImageUrl = resolveSrc(entry.data.seo.ogImage ?? instellingen.standaardOgImage);
+---
+
+<PageLayout title={title} description={description} ogImageUrl={ogImageUrl} heading={entry.data.titel}>
+  <Content />
+</PageLayout>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  ogImageUrl?: string;
+  ogType?: string;
+}
+
+const { title, description, ogImageUrl, ogType = 'website' } = Astro.props;
+
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImageAbs = ogImageUrl
+  ? ogImageUrl.startsWith('http')
+    ? ogImageUrl
+    : new URL(ogImageUrl, site).href
+  : undefined;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content="Monsieur Poesie" />
+<meta property="og:locale" content="nl_NL" />
+{ogImageAbs && <meta property="og:image" content={ogImageAbs} />}
+
+<meta name="twitter:card" content={ogImageAbs ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogImageAbs && <meta name="twitter:image" content={ogImageAbs} />}

@@ -1,0 +1,29 @@
+---
+import SiteMenu from './SiteMenu.tsx';
+import { resolveSrc } from '../lib/images';
+import type { MenuItem } from '../lib/site';
+
+interface Props {
+  variant?: 'overlay' | 'solid';
+  logo?: string;
+  siteNaam: string;
+  menu: MenuItem[];
+}
+
+const { variant = 'overlay', logo, siteNaam, menu } = Astro.props;
+const burgerTheme = variant === 'overlay' ? 'licht' : 'donker';
+const logoUrl = logo ? resolveSrc(logo) : '';
+---
+
+<header class:list={['site-header', `site-header--${variant}`]}>
+  <a class="site-header__home" href="/" aria-label={`${siteNaam} — naar de gedichten`}>
+    {
+      logoUrl ? (
+        <img class="site-header__logo" src={logoUrl} alt={siteNaam} width="150" height="46" />
+      ) : (
+        <span style="font-family: var(--mp-serif); font-size: 26px;">{siteNaam}</span>
+      )
+    }
+  </a>
+  <SiteMenu client:load items={menu} theme={burgerTheme} />
+</header>

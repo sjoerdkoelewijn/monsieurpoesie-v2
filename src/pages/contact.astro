@@ -1,0 +1,95 @@
+---
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import { instellingen } from '../lib/site';
+import { resolveSrc } from '../lib/images';
+
+const entry = await getEntry('contact', 'index');
+if (!entry) throw new Error('content/contact/index.md ontbreekt');
+const { titel, intro, emailadres, seo } = entry.data;
+
+const ogImageUrl = resolveSrc(seo.ogImage ?? instellingen.standaardOgImage);
+---
+
+<PageLayout
+  title={seo.metaTitle}
+  description={seo.metaDescription}
+  ogImageUrl={ogImageUrl}
+  heading={titel}
+>
+  {intro && <p>{intro}</p>}
+
+  {
+    emailadres && (
+      <p>
+        Of mail direct naar <a href={`mailto:${emailadres}`}>{emailadres}</a>.
+      </p>
+    )
+  }
+
+  <form
+    class="form"
+    name="contact"
+    method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    id="contact-form"
+  >
+    <input type="hidden" name="form-name" value="contact" />
+    <p class="form__hp">
+      <label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <label class="form__field" for="naam">
+      Naam
+      <input id="naam" name="naam" type="text" required autocomplete="name" />
+    </label>
+
+    <label class="form__field" for="email">
+      E-mailadres
+      <input id="email" name="email" type="email" required autocomplete="email" />
+    </label>
+
+    <label class="form__field" for="bericht">
+      Bericht
+      <textarea id="bericht" name="bericht" required></textarea>
+    </label>
+
+    <div id="form-note" class="form__note" role="status" aria-live="polite" hidden></div>
+
+    <button type="submit" class="form__submit">Versturen</button>
+  </form>
+</PageLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const note = document.getElementById('form-note') as HTMLElement | null;
+
+  function showNote(text: string, ok: boolean) {
+    if (!note) return;
+    note.textContent = text;
+    note.hidden = false;
+    note.classList.toggle('form__note--ok', ok);
+    note.classList.toggle('form__note--err', !ok);
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as any).toString(),
+      });
+      if (res.ok) {
+        showNote('Dank je wel! Je bericht is verstuurd.', true);
+        form.reset();
+      } else {
+        showNote('Er ging iets mis bij het versturen. Probeer het later opnieuw.', false);
+      }
+    } catch {
+      showNote('Er ging iets mis bij het versturen. Controleer je verbinding en probeer opnieuw.', false);
+    }
+  });
+</script>

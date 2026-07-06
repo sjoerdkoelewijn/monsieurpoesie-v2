@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images';
+
+type Layout = 'fullbleed-center' | 'split' | 'panorama';
+
+interface GedichtData {
+  tekst: string;
+  foto: string;
+  fotoAlt?: string;
+  layout?: Layout;
+  paneelPositie?: 'links' | 'rechts';
+  paneelKleur?: 'licht' | 'donker';
+  focuspunt?: string;
+  photoDimOverride?: number;
+  scrimStrengthOverride?: number;
+}
+
+interface Props {
+  data: GedichtData;
+  isHero?: boolean;
+  photoDim: number;
+  scrimStrength: number;
+  /** Tina: data-tina-field waarde voor de tekst (optioneel). */
+  tinaFieldTekst?: string;
+}
+
+const { data, isHero = false, photoDim, scrimStrength, tinaFieldTekst } = Astro.props;
+
+const beeld = resolveImage(data.foto);
+
+// Layout: expliciete keuze, anders afgeleid uit de beeldverhouding.
+function afgeleidLayout(): Layout {
+  if (beeld?.width && beeld?.height) {
+    const ratio = beeld.width / beeld.height;
+    if (ratio > 2.2) return 'panorama';
+    if (ratio < 0.95) return 'split';
+  }
+  return 'fullbleed-center';
+}
+const layout: Layout = data.layout ?? afgeleidLayout();
+
+const dim = data.photoDimOverride ?? photoDim;
+const strength = data.scrimStrengthOverride ?? scrimStrength;
+const photoDimBg = `rgba(14,16,20,${dim})`;
+const scrimAlpha = (0.45 * strength).toFixed(3);
+const scrimCenterSoft = `radial-gradient(ellipse 62% 58% at 50% 50%, rgba(12,15,19,${scrimAlpha}), rgba(12,15,19,0) 72%)`;
+
+const focus = data.focuspunt || 'center';
+const alt = data.fotoAlt || '';
+const loading = isHero ? 'eager' : 'lazy';
+
+const regels = data.tekst.split('\n').length;
+const tekstMaat = regels <= 2 ? 'slide__text--groot' : 'slide__text--normaal';
+
+const paneelPositie = data.paneelPositie ?? 'links';
+const paneelKleur = data.paneelKleur ?? 'licht';
+---
+
+{
+  layout === 'fullbleed-center' && (
+    <section class="slide slide--fullbleed" aria-label="Gedicht">
+      {beeld && (
+        <Image
+          class="slide__img"
+          src={beeld}
+          alt={alt}
+          loading={loading}
+          sizes="100vw"
+          style={`object-position:${focus}`}
+        />
+      )}
+      <div class="slide__dim" style={`background:${photoDimBg}`} />
+      <div class="slide__center">
+        <div class="slide__scrim mp-anim" style={`background:${scrimCenterSoft}`}>
+          <p class:list={['slide__text', tekstMaat]} data-tina-field={tinaFieldTekst}>
+            {data.tekst}
+          </p>
+        </div>
+      </div>
+      {isHero && (
+        <div class="scroll-hint" aria-hidden="true">
+          ↓
+        </div>
+      )}
+    </section>
+  )
+}
+
+{
+  layout === 'split' && (
+    <section class:list={['slide', 'slide--split', `paneel-${paneelPositie}`]} aria-label="Gedicht">
+      {paneelPositie === 'rechts' && beeld && (
+        <Image class="slide__photo" src={beeld} alt={alt} loading={loading} style={`object-position:${focus}`} />
+      )}
+      <div class:list={['slide__panel', paneelKleur]}>
+        <div class="mp-anim">
+          <p class="slide__panel-text" data-tina-field={tinaFieldTekst}>
+            {data.tekst}
+          </p>
+          <div class="slide__rule" />
+        </div>
+      </div>
+      {paneelPositie === 'links' && beeld && (
+        <Image class="slide__photo" src={beeld} alt={alt} loading={loading} style={`object-position:${focus}`} />
+      )}
+    </section>
+  )
+}
+
+{
+  layout === 'panorama' && (
+    <section class="slide slide--panorama" aria-label="Gedicht">
+      {beeld && (
+        <Image class="slide__pano-img mp-anim" src={beeld} alt={alt} loading={loading} sizes="100vw" />
+      )}
+      <p class="slide__pano-text mp-anim" data-tina-field={tinaFieldTekst}>
+        {data.tekst}
+      </p>
+    </section>
+  )
+}

@@ -1,0 +1,22 @@
+{
+  "siteNaam": "Monsieur Poesie",
+  "logo": "/images/monsieur-poesie-leggend.svg",
+  "menu": [
+    {
+      "label": "Over Monsieur Poesie",
+      "pad": "/over"
+    },
+    {
+      "label": "Contact",
+      "pad": "/contact"
+    }
+  ],
+  "photoDim": 0.3,
+  "scrimStrength": 0.6,
+  "footerTekst": "© Monsieur Poesie",
+  "standaardOgImage": "/images/IMG20230813203419-1024x768.jpg",
+  "homeSeo": {
+    "metaTitle": "Monsieur Poesie — poëzie op beeld",
+    "metaDescription": "Korte gedichten van Monsieur Poesie, elk op een beeldvullende foto. Scroll van gedicht naar gedicht."
+  }
+}
