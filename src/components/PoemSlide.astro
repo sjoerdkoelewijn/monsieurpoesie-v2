@@ -22,9 +22,15 @@ interface Props {
   scrimStrength: number;
   /** Tina: data-tina-field waarde voor de tekst (optioneel). */
   tinaFieldTekst?: string;
+  /** Slug voor de URL-sync bij scrollen (leeg = home). */
+  slug?: string;
+  /** Toon de scroll-hint (default: gelijk aan isHero). */
+  scrollHint?: boolean;
 }
 
-const { data, isHero = false, photoDim, scrimStrength, tinaFieldTekst } = Astro.props;
+const { data, isHero = false, photoDim, scrimStrength, tinaFieldTekst, slug, scrollHint } =
+  Astro.props;
+const showHint = scrollHint ?? isHero;
 
 // Statische, geoptimaliseerde asset uit de repo. Bewust een gewone <img> met
 // een vaste URL: werkt identiek in de prerender én in de on-demand island-render
@@ -63,7 +69,7 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 
 {
   layout === 'fullbleed-center' && (
-    <section class="slide slide--fullbleed" aria-label="Gedicht">
+    <section class="slide slide--fullbleed" aria-label="Gedicht" data-slug={slug}>
       {beeldSrc && (
         <img
           class="slide__img"
@@ -84,7 +90,7 @@ const paneelKleur = data.paneelKleur ?? 'licht';
           </p>
         </div>
       </div>
-      {isHero && (
+      {showHint && (
         <div class="scroll-hint" aria-hidden="true">
           ↓
         </div>
@@ -95,7 +101,11 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 
 {
   layout === 'split' && (
-    <section class:list={['slide', 'slide--split', `paneel-${paneelPositie}`]} aria-label="Gedicht">
+    <section
+      class:list={['slide', 'slide--split', `paneel-${paneelPositie}`]}
+      aria-label="Gedicht"
+      data-slug={slug}
+    >
       {paneelPositie === 'rechts' && beeldSrc && (
         <img class="slide__photo" src={beeldSrc} width={beeldW} height={beeldH} alt={alt} loading={loading} decoding="async" style={`object-position:${focus}`} />
       )}
@@ -116,7 +126,7 @@ const paneelKleur = data.paneelKleur ?? 'licht';
 
 {
   layout === 'panorama' && (
-    <section class="slide slide--panorama" aria-label="Gedicht">
+    <section class="slide slide--panorama" aria-label="Gedicht" data-slug={slug}>
       {beeldSrc && (
         <img class="slide__pano-img mp-anim" src={beeldSrc} width={beeldW} height={beeldH} alt={alt} loading={loading} decoding="async" />
       )}

@@ -45,8 +45,13 @@ export default defineConfig({
         path: 'content/gedichten',
         format: 'md',
         ui: {
-          // Opent de home-pagina in de Tina-preview (klik-op-tekst editing).
-          router: () => '/',
+          // Opent de detailpagina van dít gedicht in de Tina-preview,
+          // zodat je het juiste gedicht bewerkt (niet altijd het eerste).
+          router: ({ document }: { document: any }) => {
+            const naam = String(document?._sys?.filename ?? '');
+            const slug = naam.replace(/^\d+[-_]/, '');
+            return slug ? `/gedicht/${slug}` : '/';
+          },
           filename: {
             readonly: false,
             slugify: (values: any) =>

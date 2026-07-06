@@ -1,6 +1,27 @@
 import { requestWithMetadata } from '@tinacms/astro';
 import { client } from '../../tina/__generated__/client';
 
+/** Slug voor een gedicht-URL uit het bestandspad: "01-het-is-niet-succes.md" → "het-is-niet-succes". */
+export function slugFromRelativePath(relativePath: string): string {
+  return relativePath.replace(/\.md$/i, '').replace(/^\d+[-_]/, '');
+}
+
+/** Alle gedicht-documenten met hun relativePath, gesorteerd op volgorde (voor detailpagina's). */
+export async function loadGedichtPaden() {
+  const conn = await client.queries.gedichtenConnection();
+  const nodes = (conn.data.gedichtenConnection.edges ?? [])
+    .map((e) => e?.node)
+    .filter((n): n is NonNullable<typeof n> => Boolean(n));
+  return nodes
+    .map((n) => ({ relativePath: n._sys.relativePath, volgorde: (n as any).volgorde ?? 0 }))
+    .sort((a, b) => a.volgorde - b.volgorde);
+}
+
+/** Eén gedicht met Tina-metadata (voor de detailpagina en de island). */
+export function loadGedicht(relativePath: string) {
+  return requestWithMetadata(client.queries.gedichten({ relativePath }), { priority: 'primary' });
+}
+
 /** Alle gedichten, elk als los document (met Tina-metadata voor inline editing),
  *  gesorteerd op `volgorde`. */
 export async function loadGedichten() {

@@ -1,0 +1,42 @@
+---
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import GedichtIsland from '../../components/GedichtIsland.astro';
+import { loadGedichtPaden, loadGedicht, slugFromRelativePath } from '../../lib/tina';
+import { instellingen } from '../../lib/site';
+import { resolveSrc } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const paden = await loadGedichtPaden();
+  return paden.map((p) => ({
+    params: { slug: slugFromRelativePath(p.relativePath) },
+    props: { relativePath: p.relativePath },
+  }));
+}
+
+const { relativePath } = Astro.props;
+const poem = await loadGedicht(relativePath);
+const g = poem.data.gedichten;
+
+const title = `${g.titel ?? 'Gedicht'} — ${instellingen.siteNaam}`;
+const description = String(g.tekst).replace(/\s+/g, ' ').trim().slice(0, 155);
+const ogImageUrl = resolveSrc(g.foto);
+---
+
+<BaseLayout title={title} description={description} ogImageUrl={ogImageUrl} ogType="article">
+  <Header
+    variant="overlay"
+    logo={instellingen.logo}
+    siteNaam={instellingen.siteNaam}
+    menu={instellingen.menu}
+  />
+  <TinaIsland
+    name="gedicht"
+    params={{ relativePath }}
+    wrapper={{ tag: 'main', className: 'stream' }}
+    primary
+  >
+    <GedichtIsland result={poem} />
+  </TinaIsland>
+</BaseLayout>

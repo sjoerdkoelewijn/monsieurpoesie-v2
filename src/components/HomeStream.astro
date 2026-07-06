@@ -1,7 +1,7 @@
 ---
-import { tinaField } from '@tinacms/astro';
 import PoemSlide from './PoemSlide.astro';
 import { instellingen } from '../lib/site';
+import { slugFromRelativePath } from '../lib/tina';
 
 interface Props {
   poems: any[];
@@ -10,13 +10,18 @@ const { poems } = Astro.props;
 ---
 
 {
-  poems.map((poem, i) => (
-    <PoemSlide
-      data={poem.data.gedichten}
-      isHero={i === 0}
-      photoDim={instellingen.photoDim}
-      scrimStrength={instellingen.scrimStrength}
-      tinaFieldTekst={tinaField(poem.data.gedichten, 'tekst')}
-    />
-  ))
+  poems.map((poem, i) => {
+    const g = poem.data.gedichten;
+    // Eerste gedicht = home ('/'); rest krijgt zijn eigen slug voor de URL-sync.
+    const slug = i === 0 ? '' : slugFromRelativePath(g._sys.relativePath);
+    return (
+      <PoemSlide
+        data={g}
+        isHero={i === 0}
+        slug={slug}
+        photoDim={instellingen.photoDim}
+        scrimStrength={instellingen.scrimStrength}
+      />
+    );
+  })
 }

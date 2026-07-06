@@ -1,9 +1,8 @@
 ---
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import HomeStream from '../components/HomeStream.astro';
-import { loadGedichten } from '../lib/tina';
+import { loadGedichten, slugFromRelativePath } from '../lib/tina';
 import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
@@ -14,22 +13,26 @@ const ogImageUrl = resolveSrc(
   seo.ogImage ?? instellingen.standaardOgImage ?? poems[0]?.data.gedichten.foto
 );
 
-const siteUrl = (Astro.site ?? new URL('http://localhost:4321')).href;
+const site = Astro.site ?? new URL('http://localhost:4321');
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Gedichten van Monsieur Poesie',
-  itemListElement: poems.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'CreativeWork',
-      '@id': `${siteUrl}#gedicht-${i + 1}`,
-      text: p.data.gedichten.tekst,
-      inLanguage: 'nl-NL',
-      author: { '@type': 'Organization', name: instellingen.siteNaam },
-    },
-  })),
+  itemListElement: poems.map((p, i) => {
+    const g = p.data.gedichten;
+    return {
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(`/gedicht/${slugFromRelativePath(g._sys.relativePath)}`, site).href,
+      item: {
+        '@type': 'CreativeWork',
+        '@id': new URL(`/gedicht/${slugFromRelativePath(g._sys.relativePath)}`, site).href,
+        text: g.tekst,
+        inLanguage: 'nl-NL',
+        author: { '@type': 'Organization', name: instellingen.siteNaam },
+      },
+    };
+  }),
 };
 ---
 
@@ -45,7 +48,27 @@ const itemList = {
     siteNaam={instellingen.siteNaam}
     menu={instellingen.menu}
   />
-  <TinaIsland name="home" wrapper={{ tag: 'main', className: 'stream' }} primary>
+  <main class="stream">
     <HomeStream poems={poems} />
-  </TinaIsland>
+  </main>
 </BaseLayout>
+
+<script>
+  // Werk de adresbalk bij tijdens het scrollen, zodat elk gedicht deelbaar is.
+  const slides = Array.from(document.querySelectorAll('.slide[data-slug]'));
+  if (slides.length > 1 && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+            const slug = e.target.getAttribute('data-slug');
+            const url = slug ? `/gedicht/${slug}` : '/';
+            if (location.pathname !== url) history.replaceState(null, '', url);
+          }
+        }
+      },
+      { threshold: [0.6] }
+    );
+    slides.forEach((s) => io.observe(s));
+  }
+</script>
