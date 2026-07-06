@@ -45,6 +45,8 @@ export default defineConfig({
         path: 'content/gedichten',
         format: 'md',
         ui: {
+          // Opent de home-pagina in de Tina-preview (klik-op-tekst editing).
+          router: () => '/',
           filename: {
             readonly: false,
             slugify: (values: any) =>
@@ -111,7 +113,7 @@ export default defineConfig({
         label: 'Over-pagina',
         path: 'content/over',
         format: 'md',
-        ui: { allowedActions: { create: false, delete: false } },
+        ui: { router: () => '/over', allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'titel', label: 'Titel', isTitle: true, required: true },
           { type: 'rich-text', name: 'body', label: 'Inhoud', isBody: true },
@@ -123,7 +125,7 @@ export default defineConfig({
         label: 'Contact-pagina',
         path: 'content/contact',
         format: 'md',
-        ui: { allowedActions: { create: false, delete: false } },
+        ui: { router: () => '/contact', allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'titel', label: 'Titel', isTitle: true, required: true },
           {
