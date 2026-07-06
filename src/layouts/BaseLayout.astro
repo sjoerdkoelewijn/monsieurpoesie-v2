@@ -52,9 +52,23 @@ const allJsonLd = [...baseJsonLd, ...jsonLd];
     <CookieBanner client:load />
 
     <script>
-      const els = document.querySelectorAll('.mp-anim');
+      // In de Tina-preview (iframe) of bij reduced-motion: tekst direct tonen.
+      // Anders: fade-in bij scrollen. Beide vangen door Tina dynamisch ingeswapte
+      // content op via een MutationObserver.
+      const inEditor = window.self !== window.top;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce && 'IntersectionObserver' in window) {
+
+      const revealAll = (root) => {
+        if (root.classList && root.classList.contains('mp-anim')) root.classList.add('in-view');
+        root.querySelectorAll && root.querySelectorAll('.mp-anim').forEach((el) => el.classList.add('in-view'));
+      };
+
+      if (inEditor || reduce || !('IntersectionObserver' in window)) {
+        revealAll(document);
+        new MutationObserver((muts) =>
+          muts.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && revealAll(n)))
+        ).observe(document.body, { childList: true, subtree: true });
+      } else {
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
@@ -66,9 +80,19 @@ const allJsonLd = [...baseJsonLd, ...jsonLd];
           },
           { threshold: 0.2 }
         );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('in-view'));
+        const observe = (root) =>
+          root.querySelectorAll &&
+          root.querySelectorAll('.mp-anim:not(.in-view)').forEach((el) => io.observe(el));
+        observe(document);
+        new MutationObserver((muts) =>
+          muts.forEach((m) =>
+            m.addedNodes.forEach((n) => {
+              if (n.nodeType !== 1) return;
+              if (n.classList && n.classList.contains('mp-anim')) io.observe(n);
+              observe(n);
+            })
+          )
+        ).observe(document.body, { childList: true, subtree: true });
       }
     </script>
   </body>

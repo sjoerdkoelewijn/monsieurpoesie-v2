@@ -126,17 +126,26 @@ a {
 /* split */
 .slide--split {
   display: grid;
+  /* Vaste schermhoogte: voorkomt dat een staande foto de slide hoger duwt
+     dan het scherm (waardoor je twee keer moest scrollen). */
+  height: 100dvh;
 }
 .slide--split.paneel-links {
-  grid-template-columns: 1fr 46%;
+  /* paneel links, foto rechts — kolom past zich aan de fotobreedte aan */
+  grid-template-columns: 1fr auto;
 }
 .slide--split.paneel-rechts {
-  grid-template-columns: 46% 1fr;
+  /* foto links, paneel rechts */
+  grid-template-columns: auto 1fr;
 }
 .slide__photo {
-  width: 100%;
-  height: 100%;
+  /* Volle schermhoogte, natuurlijke breedte (staande foto niet gecropt);
+     de auto-kolom past zich aan de fotobreedte aan. Expliciet 100dvh i.p.v.
+     100% zodat de hoogte los van de grid-rij oplost. */
+  height: 100dvh;
+  width: auto;
   object-fit: cover;
+  display: block;
 }
 .slide__panel {
   display: flex;
@@ -256,6 +265,9 @@ a {
   }
   .slide__photo {
     grid-row: 1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
   }
   .slide__panel {
     grid-row: 2;

@@ -59,6 +59,14 @@ export default defineConfig({
         fields: [
           { type: 'string', name: 'titel', label: 'Titel (voor de lijst)', isTitle: true, required: true },
           { type: 'number', name: 'volgorde', label: 'Volgorde', required: true },
+          {
+            type: 'string',
+            name: 'tekst',
+            label: 'Gedicht',
+            required: true,
+            ui: { component: 'textarea' },
+            description: 'Elke regel op een nieuwe regel — regeleindes blijven behouden.',
+          },
           { type: 'image', name: 'foto', label: 'Foto', required: true },
           { type: 'string', name: 'fotoAlt', label: 'Alt-tekst foto' },
           {
@@ -98,14 +106,6 @@ export default defineConfig({
           },
           { type: 'number', name: 'photoDimOverride', label: 'Foto-verdonkering (override, 0–0.6)' },
           { type: 'number', name: 'scrimStrengthOverride', label: 'Scrim-sterkte (override, 0.2–1)' },
-          {
-            type: 'string',
-            name: 'tekst',
-            label: 'Gedicht',
-            required: true,
-            ui: { component: 'textarea' },
-            description: 'Elke regel op een nieuwe regel — regeleindes blijven behouden.',
-          },
         ],
       },
       {
