@@ -311,6 +311,40 @@ a {
   }
 }
 
+/* ---------- Grotere schermen: ruimere, grotere leestekst ---------- */
+@media (min-width: 1200px) {
+  .slide--fullbleed .slide__scrim {
+    max-width: 960px;
+    padding: 100px 150px;
+  }
+  .slide__text--groot {
+    font-size: 64px;
+  }
+  .slide__text--normaal {
+    font-size: 40px;
+    line-height: 1.5;
+  }
+  .slide__pano-text {
+    font-size: 38px;
+    padding: 0 140px;
+  }
+}
+@media (min-width: 1700px) {
+  .slide--fullbleed .slide__scrim {
+    max-width: 1140px;
+  }
+  .slide__text--groot {
+    font-size: 76px;
+  }
+  .slide__text--normaal {
+    font-size: 46px;
+  }
+  .slide__pano-text {
+    font-size: 42px;
+    padding: 0 180px;
+  }
+}
+
 /* ---------- Header ---------- */
 .site-header {
   display: flex;
