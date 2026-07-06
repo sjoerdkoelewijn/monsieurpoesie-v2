@@ -1,0 +1,15 @@
+---
+import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
+import { tinaField } from '@tinacms/astro';
+
+interface Props {
+  result: any;
+}
+const { result } = Astro.props;
+const over = result.data.over;
+---
+
+<h1 class="page__title" data-tina-field={tinaField(over, 'titel')}>{over.titel}</h1>
+<div class="page__body" data-tina-field={tinaField(over, 'body')}>
+  <TinaMarkdown content={over.body} />
+</div>

@@ -1,18 +1,18 @@
 ---
-import { getEntry, render } from 'astro:content';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import OverArticle from '../components/OverArticle.astro';
+import { loadOver } from '../lib/tina';
 import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
-const entry = await getEntry('over', 'index');
-if (!entry) throw new Error('content/over/index.md ontbreekt');
-const { Content } = await render(entry);
-
-const title = entry.data.seo.metaTitle;
-const description = entry.data.seo.metaDescription;
-const ogImageUrl = resolveSrc(entry.data.seo.ogImage ?? instellingen.standaardOgImage);
+const over = await loadOver();
+const seo = over.data.over.seo;
+const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 ---
 
-<PageLayout title={title} description={description} ogImageUrl={ogImageUrl} heading={entry.data.titel}>
-  <Content />
+<PageLayout title={seo.metaTitle} description={seo.metaDescription} ogImageUrl={ogImageUrl}>
+  <TinaIsland name="over" wrapper={{ tag: 'div', className: 'page__content' }} primary>
+    <OverArticle result={over} />
+  </TinaIsland>
 </PageLayout>

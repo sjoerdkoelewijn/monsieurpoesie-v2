@@ -1,31 +1,20 @@
 ---
-import { getEntry } from 'astro:content';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import ContactIntro from '../components/ContactIntro.astro';
+import { loadContact } from '../lib/tina';
 import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
-const entry = await getEntry('contact', 'index');
-if (!entry) throw new Error('content/contact/index.md ontbreekt');
-const { titel, intro, emailadres, seo } = entry.data;
-
-const ogImageUrl = resolveSrc(seo.ogImage ?? instellingen.standaardOgImage);
+const contact = await loadContact();
+const seo = contact.data.contact.seo;
+const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 ---
 
-<PageLayout
-  title={seo.metaTitle}
-  description={seo.metaDescription}
-  ogImageUrl={ogImageUrl}
-  heading={titel}
->
-  {intro && <p>{intro}</p>}
-
-  {
-    emailadres && (
-      <p>
-        Of mail direct naar <a href={`mailto:${emailadres}`}>{emailadres}</a>.
-      </p>
-    )
-  }
+<PageLayout title={seo.metaTitle} description={seo.metaDescription} ogImageUrl={ogImageUrl}>
+  <TinaIsland name="contact" wrapper={{ tag: 'div', className: 'page__content' }} primary>
+    <ContactIntro result={contact} />
+  </TinaIsland>
 
   <form
     class="form"

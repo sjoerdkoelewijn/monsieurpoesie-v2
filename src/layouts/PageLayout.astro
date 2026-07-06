@@ -7,10 +7,9 @@ interface Props {
   title: string;
   description: string;
   ogImageUrl?: string;
-  heading: string;
 }
 
-const { title, description, ogImageUrl, heading } = Astro.props;
+const { title, description, ogImageUrl } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} ogImageUrl={ogImageUrl} ogType="article">
@@ -22,10 +21,7 @@ const { title, description, ogImageUrl, heading } = Astro.props;
       menu={instellingen.menu}
     />
     <main class="page__main">
-      <h1 class="page__title">{heading}</h1>
-      <div class="page__body">
-        <slot />
-      </div>
+      <slot />
     </main>
     <footer class="page__footer">{instellingen.footerTekst ?? `© ${instellingen.siteNaam}`}</footer>
   </div>
