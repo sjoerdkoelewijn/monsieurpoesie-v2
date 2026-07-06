@@ -1,32 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
+import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import PoemSlide from '../components/PoemSlide.astro';
+import HomeStream from '../components/HomeStream.astro';
+import { loadGedichten } from '../lib/tina';
 import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
-const gedichten = (await getCollection('gedichten')).sort(
-  (a, b) => (a.data.volgorde ?? 0) - (b.data.volgorde ?? 0)
-);
+const poems = await loadGedichten();
 
 const seo = instellingen.homeSeo;
-const title = seo.metaTitle;
-const description = seo.metaDescription;
-const ogImageUrl = resolveSrc(seo.ogImage ?? instellingen.standaardOgImage ?? gedichten[0]?.data.foto);
+const ogImageUrl = resolveSrc(
+  seo.ogImage ?? instellingen.standaardOgImage ?? poems[0]?.data.gedichten.foto
+);
 
 const siteUrl = (Astro.site ?? new URL('http://localhost:4321')).href;
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Gedichten van Monsieur Poesie',
-  itemListElement: gedichten.map((g, i) => ({
+  itemListElement: poems.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: {
       '@type': 'CreativeWork',
-      '@id': `${siteUrl}#gedicht-${g.id}`,
-      text: g.data.tekst,
+      '@id': `${siteUrl}#gedicht-${i + 1}`,
+      text: p.data.gedichten.tekst,
       inLanguage: 'nl-NL',
       author: { '@type': 'Organization', name: instellingen.siteNaam },
     },
@@ -34,23 +33,19 @@ const itemList = {
 };
 ---
 
-<BaseLayout title={title} description={description} ogImageUrl={ogImageUrl} jsonLd={[itemList]}>
+<BaseLayout
+  title={seo.metaTitle}
+  description={seo.metaDescription}
+  ogImageUrl={ogImageUrl}
+  jsonLd={[itemList]}
+>
   <Header
     variant="overlay"
     logo={instellingen.logo}
     siteNaam={instellingen.siteNaam}
     menu={instellingen.menu}
   />
-  <main class="stream">
-    {
-      gedichten.map((g, i) => (
-        <PoemSlide
-          data={g.data}
-          isHero={i === 0}
-          photoDim={instellingen.photoDim}
-          scrimStrength={instellingen.scrimStrength}
-        />
-      ))
-    }
-  </main>
+  <TinaIsland name="home" wrapper={{ tag: 'main', className: 'stream' }} primary>
+    <HomeStream poems={poems} />
+  </TinaIsland>
 </BaseLayout>

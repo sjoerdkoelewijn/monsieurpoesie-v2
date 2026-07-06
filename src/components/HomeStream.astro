@@ -1,0 +1,22 @@
+---
+import { tinaField } from '@tinacms/astro';
+import PoemSlide from './PoemSlide.astro';
+import { instellingen } from '../lib/site';
+
+interface Props {
+  poems: any[];
+}
+const { poems } = Astro.props;
+---
+
+{
+  poems.map((poem, i) => (
+    <PoemSlide
+      data={poem.data.gedichten}
+      isHero={i === 0}
+      photoDim={instellingen.photoDim}
+      scrimStrength={instellingen.scrimStrength}
+      tinaFieldTekst={tinaField(poem.data.gedichten, 'tekst')}
+    />
+  ))
+}

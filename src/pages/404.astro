@@ -6,8 +6,10 @@ import { instellingen } from '../lib/site';
 <PageLayout
   title={`Pagina niet gevonden — ${instellingen.siteNaam}`}
   description="Deze pagina bestaat niet (meer)."
-  heading="Pagina niet gevonden"
 >
-  <p>De pagina die je zocht bestaat niet (meer). Misschien is er onderweg een woord verdwaald.</p>
-  <p><a href="/">← Terug naar de gedichten</a></p>
+  <h1 class="page__title">Pagina niet gevonden</h1>
+  <div class="page__body">
+    <p>De pagina die je zocht bestaat niet (meer). Misschien is er onderweg een woord verdwaald.</p>
+    <p><a href="/">← Terug naar de gedichten</a></p>
+  </div>
 </PageLayout>
