@@ -1,6 +1,6 @@
 ---
-import TinaMarkdown from '@tinacms/astro/TinaMarkdown.astro';
 import { tinaField } from '@tinacms/astro';
+import PageBlocks from './PageBlocks.astro';
 
 interface Props {
   result: any;
@@ -10,6 +10,6 @@ const over = result.data.over;
 ---
 
 <h1 class="page__title" data-tina-field={tinaField(over, 'titel')}>{over.titel}</h1>
-<div class="page__body" data-tina-field={tinaField(over, 'body')}>
-  <TinaMarkdown content={over.body} />
+<div class="page__body" data-tina-field={tinaField(over, 'blokken')}>
+  <PageBlocks blokken={over.blokken ?? []} />
 </div>

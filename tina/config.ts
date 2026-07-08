@@ -18,6 +18,107 @@ const seoField = {
   ],
 };
 
+// Herbruikbare blokken voor content-pagina's — de editor bouwt de pagina zelf op.
+const blokkenField = {
+  type: 'object' as const,
+  name: 'blokken',
+  label: 'Blokken',
+  list: true,
+  ui: { visualSelector: true },
+  templates: [
+    {
+      name: 'tekst',
+      label: 'Tekst',
+      ui: { itemProps: (i: any) => ({ label: (i?.inhoud || 'Tekst').slice(0, 40) }) },
+      fields: [
+        {
+          type: 'string' as const,
+          name: 'inhoud',
+          label: 'Tekst',
+          ui: { component: 'textarea' as const },
+          description: 'Lege regel = nieuwe alinea.',
+        },
+      ],
+    },
+    {
+      name: 'subkop',
+      label: 'Subkop',
+      ui: { itemProps: (i: any) => ({ label: i?.tekst || 'Subkop' }) },
+      fields: [{ type: 'string' as const, name: 'tekst', label: 'Subkop' }],
+    },
+    {
+      name: 'avatar',
+      label: 'Avatar (rond)',
+      fields: [
+        { type: 'image' as const, name: 'afbeelding', label: 'Afbeelding' },
+        { type: 'string' as const, name: 'alt', label: 'Alt-tekst' },
+        {
+          type: 'string' as const,
+          name: 'grootte',
+          label: 'Grootte',
+          options: [
+            { value: 'klein', label: 'Klein' },
+            { value: 'medium', label: 'Medium' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'afbeelding',
+      label: 'Afbeelding',
+      fields: [
+        { type: 'image' as const, name: 'afbeelding', label: 'Afbeelding' },
+        { type: 'string' as const, name: 'alt', label: 'Alt-tekst' },
+        { type: 'string' as const, name: 'onderschrift', label: 'Onderschrift (optioneel)' },
+      ],
+    },
+    {
+      name: 'socials',
+      label: 'Social links',
+      fields: [
+        {
+          type: 'object' as const,
+          name: 'links',
+          label: 'Links',
+          list: true,
+          ui: { itemProps: (i: any) => ({ label: i?.platform || 'link' }) },
+          fields: [
+            {
+              type: 'string' as const,
+              name: 'platform',
+              label: 'Platform',
+              options: [
+                'instagram',
+                'facebook',
+                'x',
+                'linkedin',
+                'tiktok',
+                'youtube',
+                'email',
+                'website',
+              ],
+            },
+            { type: 'string' as const, name: 'url', label: 'URL (of e-mailadres)' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'citaat',
+      label: 'Citaat',
+      fields: [
+        {
+          type: 'string' as const,
+          name: 'tekst',
+          label: 'Citaat',
+          ui: { component: 'textarea' as const },
+        },
+        { type: 'string' as const, name: 'bron', label: 'Bron (optioneel)' },
+      ],
+    },
+  ],
+};
+
 const branch =
   process.env.TINA_BRANCH || process.env.HEAD || process.env.GITHUB_BRANCH || 'main';
 
@@ -121,7 +222,7 @@ export default defineConfig({
         ui: { router: () => '/over', allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'titel', label: 'Titel', isTitle: true, required: true },
-          { type: 'rich-text', name: 'body', label: 'Inhoud', isBody: true },
+          blokkenField,
           seoField,
         ],
       },
