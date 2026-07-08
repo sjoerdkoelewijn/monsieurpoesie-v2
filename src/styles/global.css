@@ -195,10 +195,15 @@ a {
   flex-direction: column;
   justify-content: center;
   gap: 48px;
+  height: 100dvh;
 }
 .slide__pano-img {
   width: 100%;
   height: auto;
+  /* Begrens de hoogte op grote schermen zodat de tekst niet van de slide
+     wordt geduwd; snijdt de strook dan licht boven/onder bij. */
+  max-height: 58vh;
+  object-fit: cover;
 }
 .slide__pano-text {
   margin: 0;
