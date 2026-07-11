@@ -8,6 +8,7 @@ const { blokken = [] } = Astro.props;
 
 function kindOf(b: any): string {
   const t: string = b?.__typename || '';
+  if (t.endsWith('Koptekst')) return 'koptekst';
   if (t.endsWith('Tekst')) return 'tekst';
   if (t.endsWith('Subkop')) return 'subkop';
   if (t.endsWith('Avatar')) return 'avatar';
@@ -46,6 +47,9 @@ function socialHref(platform: string, url: string): string {
   {
     blokken.map((b) => {
       const k = kindOf(b);
+      if (k === 'koptekst') {
+        return <h1 class="block block--koptekst page__title">{b.tekst}</h1>;
+      }
       if (k === 'tekst') {
         const alineas = String(b.inhoud ?? '')
           .split(/\n{2,}/)

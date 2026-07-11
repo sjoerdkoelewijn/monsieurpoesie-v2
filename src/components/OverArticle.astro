@@ -9,7 +9,6 @@ const { result } = Astro.props;
 const over = result.data.over;
 ---
 
-<h1 class="page__title" data-tina-field={tinaField(over, 'titel')}>{over.titel}</h1>
 <div class="page__body" data-tina-field={tinaField(over, 'blokken')}>
   <PageBlocks blokken={over.blokken ?? []} />
 </div>

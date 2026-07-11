@@ -5,6 +5,8 @@ blokken:
     afbeelding: /images/IMG20230813203419-1024x768.jpg
     alt: Monsieur Poesie
     grootte: medium
+  - _template: koptekst
+    tekst: Over Monsieur Poesie
   - _template: tekst
     inhoud: |-
       Monsieur Poesie schrijft korte gedichten en verbindt ze met eigen foto's. Elk gedicht krijgt een beeld dat de woorden draagt — samen vormen ze één moment om even bij stil te staan.

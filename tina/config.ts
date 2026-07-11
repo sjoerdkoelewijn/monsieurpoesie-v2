@@ -27,6 +27,12 @@ const blokkenField = {
   ui: { visualSelector: true },
   templates: [
     {
+      name: 'koptekst',
+      label: 'Koptekst (H1)',
+      ui: { itemProps: (i: any) => ({ label: i?.tekst || 'Koptekst' }) },
+      fields: [{ type: 'string' as const, name: 'tekst', label: 'Koptekst' }],
+    },
+    {
       name: 'tekst',
       label: 'Tekst',
       ui: { itemProps: (i: any) => ({ label: (i?.inhoud || 'Tekst').slice(0, 40) }) },

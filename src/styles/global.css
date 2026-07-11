@@ -549,6 +549,9 @@ a {
 .block--tekst p:last-child {
   margin-bottom: 0;
 }
+.block--koptekst {
+  margin: 0;
+}
 .block--subkop {
   font-family: var(--mp-serif);
   font-weight: 600;
