@@ -1,13 +1,14 @@
-# Build met TinaCMS: bouwt de site + de /admin (visual editing).
-# Vereist TINA_PUBLIC_CLIENT_ID en TINA_TOKEN als Netlify environment variables.
+# Netlify bouwt niet meer zelf — GitHub Actions bouwt en deployt vooraf
+# gebouwd (spaart Netlify-buildminuten). Zie .github/workflows/deploy.yml.
+#
+# 'ignore = "exit 0"' zorgt dat een eventueel getriggerde Netlify-build meteen
+# wordt overgeslagen (exit 0 = "geen wijziging, sla over"). Zet daarnaast in de
+# Netlify-UI de repo-koppeling los of "Stop builds" voor de zekerheid.
 [build]
   command = "npm run tina:build"
   publish = "dist"
+  ignore = "exit 0"
 
 [build.environment]
   NODE_VERSION = "22"
-  # Tina-admin + Astro-build samen overschrijden de standaard ~2GB heap → OOM.
   NODE_OPTIONS = "--max-old-space-size=4096"
-
-# SITE_URL en PUBLIC_PLAUSIBLE_DOMAIN staan als env vars in Netlify
-# (SITE_URL valt automatisch terug op Netlify's eigen URL).
