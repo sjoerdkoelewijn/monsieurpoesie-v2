@@ -6,8 +6,15 @@ import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
 const contact = await loadContact();
-const seo = contact.data.contact.seo;
+const c = contact.data.contact;
+const seo = c.seo;
 const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
+
+// Ontvangstadres voor het formulier (bewerkbaar via de admin: Contact → E-mailadres).
+const contactEmail = c.emailadres || 'hey@sjoerdkoelewijn.com';
+const formsubmitPost = `https://formsubmit.co/${contactEmail}`;
+const formsubmitAjax = `https://formsubmit.co/ajax/${contactEmail}`;
+const siteUrl = (Astro.site ?? new URL('https://monsieurpoesie.nl')).href.replace(/\/$/, '');
 ---
 
 <PageLayout title={seo.metaTitle} description={seo.metaDescription} ogImageUrl={ogImageUrl}>
@@ -17,16 +24,23 @@ const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 
   <form
     class="form"
-    name="contact"
-    method="POST"
-    data-netlify="true"
-    netlify-honeypot="bot-field"
     id="contact-form"
+    method="POST"
+    action={formsubmitPost}
+    data-ajax={formsubmitAjax}
   >
-    <input type="hidden" name="form-name" value="contact" />
-    <p class="form__hp">
-      <label>Laat dit veld leeg: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-    </p>
+    <input type="hidden" name="_subject" value="Nieuw bericht via monsieurpoesie.nl" />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="hidden" name="_next" value={`${siteUrl}/contact/?verzonden=1`} />
+    <input
+      type="text"
+      name="_honey"
+      class="form__hp"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
 
     <label class="form__field" for="naam">
       Naam
@@ -52,6 +66,7 @@ const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const note = document.getElementById('form-note') as HTMLElement | null;
+  const ajax = form?.getAttribute('data-ajax') || '';
 
   function showNote(text: string, ok: boolean) {
     if (!note) return;
@@ -63,21 +78,30 @@ const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
+    const payload = Object.fromEntries(new FormData(form).entries());
     try {
-      const res = await fetch('/', {
+      const res = await fetch(ajax, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as any).toString(),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
-      if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === true || data.success === 'true')) {
         showNote('Dank je wel! Je bericht is verstuurd.', true);
         form.reset();
       } else {
-        showNote('Er ging iets mis bij het versturen. Probeer het later opnieuw.', false);
+        showNote(
+          'Er ging iets mis bij het versturen. Probeer het later opnieuw of mail direct.',
+          false
+        );
       }
     } catch {
-      showNote('Er ging iets mis bij het versturen. Controleer je verbinding en probeer opnieuw.', false);
+      showNote('Er ging iets mis. Controleer je verbinding en probeer opnieuw.', false);
     }
   });
+
+  // Toon bevestiging na een no-JS submit (redirect met ?verzonden=1).
+  if (new URLSearchParams(location.search).has('verzonden')) {
+    showNote('Dank je wel! Je bericht is verstuurd.', true);
+  }
 </script>

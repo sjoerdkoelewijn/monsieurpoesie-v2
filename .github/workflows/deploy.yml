@@ -1,46 +1,49 @@
-name: Build & deploy
+name: Build & deploy (GitHub Pages)
 
-# Bouwt op GitHub Actions (gratis voor publieke repos) en deployt vooraf
-# gebouwd naar Netlify — verbruikt géén Netlify-buildminuten.
+# Bouwt op GitHub Actions (gratis, publieke repo) en publiceert naar GitHub Pages.
 
 on:
   push:
     branches: [main]
   workflow_dispatch: {}
 
-concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-latest
     env:
-      # Niet-geheim: publieke Tina Client ID, site-URL, Plausible-domein, Netlify site-id.
       TINA_PUBLIC_CLIENT_ID: 9c5fc4cb-7794-412e-a482-14f494137a14
       SITE_URL: https://monsieurpoesie.nl
       PUBLIC_PLAUSIBLE_DOMAIN: monsieurpoesie.nl
-      NETLIFY_SITE_ID: 96b6f301-bc8a-4976-84bc-7986eabdc3e6
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
+      - run: npm ci
       - name: Build (TinaCMS + Astro)
         run: npm run tina:build
         env:
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
-      - name: Deploy to Netlify (deploy-only, geen buildminuten)
-        run: npx --yes netlify-cli@17 deploy --prod --dir=dist --site="$NETLIFY_SITE_ID" --message "GH Actions ${{ github.sha }}"
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

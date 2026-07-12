@@ -11,11 +11,4 @@ const contact = result.data.contact;
 <h1 class="page__title" data-tina-field={tinaField(contact, 'titel')}>{contact.titel}</h1>
 <div class="page__body">
   {contact.intro && <p data-tina-field={tinaField(contact, 'intro')}>{contact.intro}</p>}
-  {
-    contact.emailadres && (
-      <p>
-        Of mail direct naar <a href={`mailto:${contact.emailadres}`}>{contact.emailadres}</a>.
-      </p>
-    )
-  }
 </div>
