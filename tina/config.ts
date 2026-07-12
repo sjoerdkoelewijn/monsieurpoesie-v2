@@ -152,13 +152,7 @@ export default defineConfig({
         path: 'content/gedichten',
         format: 'md',
         ui: {
-          // Opent de detailpagina van dít gedicht in de Tina-preview,
-          // zodat je het juiste gedicht bewerkt (niet altijd het eerste).
-          router: ({ document }: { document: any }) => {
-            const naam = String(document?._sys?.filename ?? '');
-            const slug = naam.replace(/^\d+[-_]/, '');
-            return slug ? `/gedicht/${slug}` : '/';
-          },
+          // Statische site: bewerken via het formulier (geen live preview-router).
           filename: {
             readonly: false,
             slugify: (values: any) =>
@@ -225,7 +219,7 @@ export default defineConfig({
         label: 'Over-pagina',
         path: 'content/over',
         format: 'md',
-        ui: { router: () => '/over', allowedActions: { create: false, delete: false } },
+        ui: { allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'titel', label: 'Titel', isTitle: true, required: true },
           blokkenField,
@@ -237,7 +231,7 @@ export default defineConfig({
         label: 'Contact-pagina',
         path: 'content/contact',
         format: 'md',
-        ui: { router: () => '/contact', allowedActions: { create: false, delete: false } },
+        ui: { allowedActions: { create: false, delete: false } },
         fields: [
           { type: 'string', name: 'titel', label: 'Titel', isTitle: true, required: true },
           {
