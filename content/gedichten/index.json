@@ -10,17 +10,6 @@
       "focuspunt": "62% center"
     },
     {
-      "titel": "Waar word jij vrolijk van",
-      "slug": "waar-word-jij-vrolijk-van",
-      "tekst": "Waar word jij nou vrolijk van?\nWat is het leven met jou van plan?\nKan je een zelfgekozen pad bewandelen,\nof mag je zelf de weg bepalen?\nKan je ook verdwalen?\nOf is het een speurtocht en moet je de lintjes volgen?",
-      "foto": "/images/20220806_155512-768x1024.jpg",
-      "fotoAlt": "Wandelpad langs een berghelling",
-      "layout": "split",
-      "paneelPositie": "rechts",
-      "paneelKleur": "donker",
-      "focuspunt": "center"
-    },
-    {
       "titel": "Wachten op de lente",
       "slug": "wachten-op-de-lente",
       "tekst": "Wachten op de lente, smachtend verlangen.\nDe zon op je wangen.\nDe vogels zingen luid.\nHet strelen van de wind over je wangen\nen de warmte op je huid.",
@@ -29,6 +18,17 @@
       "layout": "split",
       "paneelPositie": "links",
       "paneelKleur": "licht",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "Waar word jij vrolijk van",
+      "slug": "waar-word-jij-vrolijk-van",
+      "tekst": "Waar word jij nou vrolijk van?\nWat is het leven met jou van plan?\nKan je een zelfgekozen pad bewandelen,\nof mag je zelf de weg bepalen?\nKan je ook verdwalen?\nOf is het een speurtocht en moet je de lintjes volgen?",
+      "foto": "/images/20220806_155512-768x1024.jpg",
+      "fotoAlt": "Wandelpad langs een berghelling",
+      "layout": "split",
+      "paneelPositie": "rechts",
+      "paneelKleur": "donker",
       "focuspunt": "center"
     },
     {
