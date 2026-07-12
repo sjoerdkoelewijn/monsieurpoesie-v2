@@ -1,27 +1,22 @@
 ---
 import PoemSlide from './PoemSlide.astro';
 import { instellingen } from '../lib/site';
-import { slugFromRelativePath } from '../lib/tina';
+import type { Gedicht } from '../lib/tina';
 
 interface Props {
-  poems: any[];
+  poems: Gedicht[];
 }
 const { poems } = Astro.props;
 ---
 
 {
-  poems.map((poem, i) => {
-    const g = poem.data.gedichten;
-    // Eerste gedicht = home ('/'); rest krijgt zijn eigen slug voor de URL-sync.
-    const slug = i === 0 ? '' : slugFromRelativePath(g._sys.relativePath);
-    return (
-      <PoemSlide
-        data={g}
-        isHero={i === 0}
-        slug={slug}
-        photoDim={instellingen.photoDim}
-        scrimStrength={instellingen.scrimStrength}
-      />
-    );
-  })
+  poems.map((g, i) => (
+    <PoemSlide
+      data={g}
+      isHero={i === 0}
+      slug={i === 0 ? '' : g.slug}
+      photoDim={instellingen.photoDim}
+      scrimStrength={instellingen.scrimStrength}
+    />
+  ))
 }

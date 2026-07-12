@@ -1,26 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
-import GedichtIsland from '../../components/GedichtIsland.astro';
-import { loadGedichtPaden, loadGedicht, slugFromRelativePath } from '../../lib/tina';
+import PoemSlide from '../../components/PoemSlide.astro';
+import { loadGedichten } from '../../lib/tina';
 import { instellingen } from '../../lib/site';
 import { resolveSrc } from '../../lib/images';
 
 export async function getStaticPaths() {
-  const paden = await loadGedichtPaden();
-  return paden.map((p) => ({
-    params: { slug: slugFromRelativePath(p.relativePath) },
-    props: { relativePath: p.relativePath },
-  }));
+  const poems = await loadGedichten();
+  return poems.map((g) => ({ params: { slug: g.slug }, props: { poem: g } }));
 }
 
-const { relativePath } = Astro.props;
-const poem = await loadGedicht(relativePath);
-const g = poem.data.gedichten;
+const { poem } = Astro.props;
 
-const title = `${g.titel ?? 'Gedicht'} — ${instellingen.siteNaam}`;
-const description = String(g.tekst).replace(/\s+/g, ' ').trim().slice(0, 155);
-const ogImageUrl = resolveSrc(g.foto);
+const title = `${poem.titel ?? 'Gedicht'} — ${instellingen.siteNaam}`;
+const description = String(poem.tekst).replace(/\s+/g, ' ').trim().slice(0, 155);
+const ogImageUrl = resolveSrc(poem.foto);
 ---
 
 <BaseLayout title={title} description={description} ogImageUrl={ogImageUrl} ogType="article">
@@ -31,6 +26,12 @@ const ogImageUrl = resolveSrc(g.foto);
     menu={instellingen.menu}
   />
   <main class="stream">
-    <GedichtIsland result={poem} />
+    <PoemSlide
+      data={poem}
+      isHero
+      scrollHint={false}
+      photoDim={instellingen.photoDim}
+      scrimStrength={instellingen.scrimStrength}
+    />
   </main>
 </BaseLayout>

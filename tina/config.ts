@@ -150,68 +150,74 @@ export default defineConfig({
         name: 'gedichten',
         label: 'Gedichten',
         path: 'content/gedichten',
-        format: 'md',
-        ui: {
-          // Statische site: bewerken via het formulier (geen live preview-router).
-          filename: {
-            readonly: false,
-            slugify: (values: any) =>
-              `${String(values?.volgorde ?? '').padStart(2, '0')}-${(values?.titel ?? 'gedicht')
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/(^-|-$)/g, '')}`,
-          },
-        },
+        format: 'json',
+        // Eén document met een sleepbare lijst — volgorde = sleepvolgorde.
+        ui: { allowedActions: { create: false, delete: false } },
         fields: [
-          { type: 'string', name: 'titel', label: 'Titel (voor de lijst)', isTitle: true, required: true },
-          { type: 'number', name: 'volgorde', label: 'Volgorde', required: true },
           {
-            type: 'string',
-            name: 'tekst',
-            label: 'Gedicht',
-            required: true,
-            ui: { component: 'textarea' },
-            description: 'Elke regel op een nieuwe regel — regeleindes blijven behouden.',
-          },
-          { type: 'image', name: 'foto', label: 'Foto', required: true },
-          { type: 'string', name: 'fotoAlt', label: 'Alt-tekst foto' },
-          {
-            type: 'string',
-            name: 'layout',
-            label: 'Layout',
-            options: [
-              { value: 'fullbleed-center', label: 'Beeldvullend — tekst midden' },
-              { value: 'split', label: 'Split — foto naast tekstpaneel' },
-              { value: 'panorama', label: 'Panorama — brede strook' },
+            type: 'object',
+            name: 'items',
+            label: 'Gedichten (sleep om te herordenen)',
+            list: true,
+            ui: { itemProps: (item: any) => ({ label: item?.titel || 'Gedicht' }) },
+            fields: [
+              { type: 'string', name: 'titel', label: 'Titel', required: true },
+              {
+                type: 'string',
+                name: 'slug',
+                label: 'Slug (URL)',
+                required: true,
+                description: 'Bepaalt /gedicht/<slug>. Kleine letters en koppeltekens.',
+              },
+              {
+                type: 'string',
+                name: 'tekst',
+                label: 'Gedicht',
+                required: true,
+                ui: { component: 'textarea' },
+                description: 'Elke regel op een nieuwe regel — regeleindes blijven behouden.',
+              },
+              { type: 'image', name: 'foto', label: 'Foto', required: true },
+              { type: 'string', name: 'fotoAlt', label: 'Alt-tekst foto' },
+              {
+                type: 'string',
+                name: 'layout',
+                label: 'Layout',
+                options: [
+                  { value: 'fullbleed-center', label: 'Beeldvullend — tekst midden' },
+                  { value: 'split', label: 'Split — foto naast tekstpaneel' },
+                  { value: 'panorama', label: 'Panorama — brede strook' },
+                ],
+                description: 'Leeg = automatisch afgeleid uit de beeldverhouding.',
+              },
+              {
+                type: 'string',
+                name: 'paneelPositie',
+                label: 'Paneelpositie (split)',
+                options: [
+                  { value: 'links', label: 'Paneel links, foto rechts' },
+                  { value: 'rechts', label: 'Foto links, paneel rechts' },
+                ],
+              },
+              {
+                type: 'string',
+                name: 'paneelKleur',
+                label: 'Paneelkleur (split)',
+                options: [
+                  { value: 'licht', label: 'Licht' },
+                  { value: 'donker', label: 'Donker' },
+                ],
+              },
+              {
+                type: 'string',
+                name: 'focuspunt',
+                label: 'Focuspunt (object-position)',
+                description: 'Bijv. "62% center" — bepaalt de uitsnede bij croppen.',
+              },
+              { type: 'number', name: 'photoDimOverride', label: 'Foto-verdonkering (override, 0–0.6)' },
+              { type: 'number', name: 'scrimStrengthOverride', label: 'Scrim-sterkte (override, 0.2–1)' },
             ],
-            description: 'Leeg = automatisch afgeleid uit de beeldverhouding.',
           },
-          {
-            type: 'string',
-            name: 'paneelPositie',
-            label: 'Paneelpositie (split)',
-            options: [
-              { value: 'links', label: 'Paneel links, foto rechts' },
-              { value: 'rechts', label: 'Foto links, paneel rechts' },
-            ],
-          },
-          {
-            type: 'string',
-            name: 'paneelKleur',
-            label: 'Paneelkleur (split)',
-            options: [
-              { value: 'licht', label: 'Licht' },
-              { value: 'donker', label: 'Donker' },
-            ],
-          },
-          {
-            type: 'string',
-            name: 'focuspunt',
-            label: 'Focuspunt (object-position)',
-            description: 'Bijv. "62% center" — bepaalt de uitsnede bij croppen.',
-          },
-          { type: 'number', name: 'photoDimOverride', label: 'Foto-verdonkering (override, 0–0.6)' },
-          { type: 'number', name: 'scrimStrengthOverride', label: 'Scrim-sterkte (override, 0.2–1)' },
         ],
       },
       {

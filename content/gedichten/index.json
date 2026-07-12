@@ -1,0 +1,91 @@
+{
+  "items": [
+    {
+      "titel": "Het is niet succes",
+      "slug": "het-is-niet-succes",
+      "tekst": "Het is niet succes wat je maakt,\nsucces is wat je ervaart.",
+      "foto": "/images/20210802_075037-1024x768.jpg",
+      "fotoAlt": "Vroege ochtendlucht boven een weids landschap",
+      "layout": "fullbleed-center",
+      "focuspunt": "62% center"
+    },
+    {
+      "titel": "Waar word jij vrolijk van",
+      "slug": "waar-word-jij-vrolijk-van",
+      "tekst": "Waar word jij nou vrolijk van?\nWat is het leven met jou van plan?\nKan je een zelfgekozen pad bewandelen,\nof mag je zelf de weg bepalen?\nKan je ook verdwalen?\nOf is het een speurtocht en moet je de lintjes volgen?",
+      "foto": "/images/20220806_155512-768x1024.jpg",
+      "fotoAlt": "Wandelpad langs een berghelling",
+      "layout": "split",
+      "paneelPositie": "rechts",
+      "paneelKleur": "donker",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "Wachten op de lente",
+      "slug": "wachten-op-de-lente",
+      "tekst": "Wachten op de lente, smachtend verlangen.\nDe zon op je wangen.\nDe vogels zingen luid.\nHet strelen van de wind over je wangen\nen de warmte op je huid.",
+      "foto": "/images/20220810_135134-768x1024.jpg",
+      "fotoAlt": "Lentelandschap in staand formaat",
+      "layout": "split",
+      "paneelPositie": "links",
+      "paneelKleur": "licht",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "Schoonheid",
+      "slug": "schoonheid",
+      "tekst": "Schoonheid is de perceptie\nvan het perspectief.",
+      "foto": "/images/IMG20230813203419-1024x768.jpg",
+      "fotoAlt": "Strand bij zonsondergang",
+      "layout": "fullbleed-center",
+      "focuspunt": "62% center"
+    },
+    {
+      "titel": "Eenzaamheid",
+      "slug": "eenzaamheid",
+      "tekst": "Eenzaamheid. Alleenzaam,\nin alle rust.\nAlle tijd van jezelf,\nsoms is dat een must.\nMaar alleen is niet samen.\nIs het niet fijn als je\nwakker wordt gekust?",
+      "foto": "/images/IMG20230818142625-768x1024.jpg",
+      "fotoAlt": "Strandpaal met een hartje in het zand",
+      "layout": "split",
+      "paneelPositie": "links",
+      "paneelKleur": "licht",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "Soms gaat het voor de wind",
+      "slug": "soms-gaat-het-voor-de-wind",
+      "tekst": "Soms gaat het voor de wind,\nSoms zit het tegen,\nSoms schijnt de zon,\nSoms valt er regen.\nBedenk, naar Rome zijn er vele wegen.",
+      "foto": "/images/IMG20230819213340-1024x768.jpg",
+      "fotoAlt": "Landschap onder wisselend weer",
+      "layout": "fullbleed-center",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "De mysterieuze sterren",
+      "slug": "de-mysterieuze-sterren",
+      "tekst": "De mysterieuze sterren, een schone schijn.\nEen gevoel van welbehagen en magische nietigheid.\nEen magische glans van het verleden\nmet altijd de blik op de toekomst.",
+      "foto": "/images/IMG20230819205244-1024x251.jpg",
+      "fotoAlt": "Panorama van de kust in de schemering",
+      "layout": "panorama",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "De zee",
+      "slug": "de-zee",
+      "tekst": "De zee, een kabbelend verlangen\nvan overzichtelijke oneindigheid.\nZe geeft en neemt, gaat door.\nZoals de tijd ongrijpbaar lijkt,\nmaar toch vast te houden is,\nen vervolgens toch als los zand vervliegt.\nEn weer een plek krijgt.",
+      "foto": "/images/IMG20230818144148-1024x768.jpg",
+      "fotoAlt": "De zee en de duinen",
+      "layout": "fullbleed-center",
+      "focuspunt": "center"
+    },
+    {
+      "titel": "Het kraken van de krekels",
+      "slug": "het-kraken-van-de-krekels",
+      "tekst": "Het kraken van de krekels,\nhet ruisen van de wind.\nHet is alleen de stilte\ndie onderbroken wordt.",
+      "foto": "/images/IMG20230807211153-1024x448.jpg",
+      "fotoAlt": "Avondlandschap in panoramaformaat",
+      "layout": "panorama",
+      "focuspunt": "center"
+    }
+  ]
+}

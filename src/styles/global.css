@@ -77,6 +77,8 @@ a {
   width: 100%;
   min-height: 100dvh;
   scroll-snap-align: start;
+  /* Verplicht stoppen bij elk gedicht: voorkomt overslaan/half-snappen op mobiel. */
+  scroll-snap-stop: always;
   overflow: hidden;
 }
 

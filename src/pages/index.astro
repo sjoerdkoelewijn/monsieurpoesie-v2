@@ -2,31 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import HomeStream from '../components/HomeStream.astro';
-import { loadGedichten, slugFromRelativePath } from '../lib/tina';
+import { loadGedichten } from '../lib/tina';
 import { instellingen } from '../lib/site';
 import { resolveSrc } from '../lib/images';
 
 const poems = await loadGedichten();
 
 const seo = instellingen.homeSeo;
-const ogImageUrl = resolveSrc(
-  seo.ogImage ?? instellingen.standaardOgImage ?? poems[0]?.data.gedichten.foto
-);
+const ogImageUrl = resolveSrc(seo.ogImage ?? instellingen.standaardOgImage ?? poems[0]?.foto);
 
 const site = Astro.site ?? new URL('http://localhost:4321');
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Gedichten van Monsieur Poesie',
-  itemListElement: poems.map((p, i) => {
-    const g = p.data.gedichten;
+  itemListElement: poems.map((g, i) => {
+    const url = new URL(`/gedicht/${g.slug}`, site).href;
     return {
       '@type': 'ListItem',
       position: i + 1,
-      url: new URL(`/gedicht/${slugFromRelativePath(g._sys.relativePath)}`, site).href,
+      url,
       item: {
         '@type': 'CreativeWork',
-        '@id': new URL(`/gedicht/${slugFromRelativePath(g._sys.relativePath)}`, site).href,
+        '@id': url,
         text: g.tekst,
         inLanguage: 'nl-NL',
         author: { '@type': 'Organization', name: instellingen.siteNaam },
