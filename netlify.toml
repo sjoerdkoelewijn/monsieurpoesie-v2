@@ -1,13 +1,10 @@
-# Netlify bouwt niet meer zelf — GitHub Actions bouwt en deployt vooraf
-# gebouwd (spaart Netlify-buildminuten). Zie .github/workflows/deploy.yml.
-#
-# 'ignore = "exit 0"' zorgt dat een eventueel getriggerde Netlify-build meteen
-# wordt overgeslagen (exit 0 = "geen wijziging, sla over"). Zet daarnaast in de
-# Netlify-UI de repo-koppeling los of "Stop builds" voor de zekerheid.
+# Netlify bouwt niet meer op eigen servers (stop_builds staat aan in het
+# dashboard) — GitHub Actions draait `netlify deploy --build` op de runner en
+# uploadt het resultaat (static + serverfuncties). Dat verbruikt géén
+# Netlify-buildminuten, want de build draait op de runner, niet op Netlify.
 [build]
   command = "npm run tina:build"
   publish = "dist"
-  ignore = "exit 0"
 
 [build.environment]
   NODE_VERSION = "22"

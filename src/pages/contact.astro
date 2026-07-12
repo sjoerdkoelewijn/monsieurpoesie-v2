@@ -1,5 +1,4 @@
 ---
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import PageLayout from '../layouts/PageLayout.astro';
 import ContactIntro from '../components/ContactIntro.astro';
 import { loadContact } from '../lib/tina';
@@ -12,9 +11,9 @@ const ogImageUrl = resolveSrc(seo?.ogImage ?? instellingen.standaardOgImage);
 ---
 
 <PageLayout title={seo.metaTitle} description={seo.metaDescription} ogImageUrl={ogImageUrl}>
-  <TinaIsland name="contact" wrapper={{ tag: 'div', className: 'page__content' }} primary>
+  <div class="page__content">
     <ContactIntro result={contact} />
-  </TinaIsland>
+  </div>
 
   <form
     class="form"

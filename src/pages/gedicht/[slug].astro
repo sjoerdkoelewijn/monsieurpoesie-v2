@@ -1,5 +1,4 @@
 ---
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import GedichtIsland from '../../components/GedichtIsland.astro';
@@ -31,12 +30,7 @@ const ogImageUrl = resolveSrc(g.foto);
     siteNaam={instellingen.siteNaam}
     menu={instellingen.menu}
   />
-  <TinaIsland
-    name="gedicht"
-    params={{ relativePath }}
-    wrapper={{ tag: 'main', className: 'stream' }}
-    primary
-  >
+  <main class="stream">
     <GedichtIsland result={poem} />
-  </TinaIsland>
+  </main>
 </BaseLayout>
